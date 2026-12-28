@@ -1,0 +1,7 @@
+{
+  "algo": "ppo",
+  "arch": "embed",
+  "hidden": 256,
+  "bc_epochs": 4,
+  "bc_samples": 441018
+}

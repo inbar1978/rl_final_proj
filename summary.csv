@@ -1,0 +1,9 @@
+config,seeds,vs_random_mean,vs_random_std,vs_heuristic_mean,vs_heuristic_std
+ppo_long,1,0.68,0.0,0.43,0.0
+dqn_heuristic_sparse,1,0.64,0.0,0.413,0.0
+dqn_embed_mixed_potential,3,0.771,0.0177,0.394,0.0198
+dqn_embed_mixed_sparse,3,0.769,0.0099,0.3577,0.0318
+ppo_embed_league_potential,3,0.66,0.011,0.314,0.015
+dqn_mlp_mixed_potential,3,0.6647,0.0194,0.2643,0.018
+dqn_mlp_mixed_sparse,3,0.6487,0.01,0.2517,0.0133
+dqn_random_sparse,1,0.536,0.0,0.135,0.0

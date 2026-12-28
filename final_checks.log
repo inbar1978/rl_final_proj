@@ -1,0 +1,54 @@
+=== 1. seat / first-player advantage (2,000 games each, same seeds as compare.py) ===
+Random vs Random           all: 0.503 ± 0.010 (n=10000) | A starts: 0.505 ± 0.014 (n=5000) | B starts: 0.501 ± 0.014 (n=5000)
+Heuristic vs Random        all: 0.880 ± 0.014 (n=2000) | A starts: 0.871 ± 0.021 (n=1000) | B starts: 0.890 ± 0.019 (n=1000)
+Final agent vs Random      all: 0.854 ± 0.015 (n=2000) | A starts: 0.859 ± 0.022 (n=1000) | B starts: 0.848 ± 0.022 (n=1000)
+Final agent vs Heuristic   all: 0.729 ± 0.019 (n=2000) | A starts: 0.717 ± 0.028 (n=1000) | B starts: 0.740 ± 0.027 (n=1000)
+
+=== 2. imitation accuracy on 500 held-out games ===
+  data: 50/500 games, 960 decisions, 1s
+  data: 100/500 games, 1992 decisions, 2s
+  data: 150/500 games, 3102 decisions, 3s
+  data: 200/500 games, 4182 decisions, 3s
+  data: 250/500 games, 5268 decisions, 4s
+  data: 300/500 games, 6300 decisions, 5s
+  data: 350/500 games, 7410 decisions, 6s
+  data: 400/500 games, 8430 decisions, 7s
+  data: 450/500 games, 9522 decisions, 8s
+  data: 500/500 games, 10680 decisions, 9s
+same move as the heuristic on held-out games: 0.788 ± 0.008 (10680 decisions, 500 games)
+
+saved final_checks.csv
+
+=== training best response vs ppo_bc_long (stochastic) ===
+step   20000 | ep   1908 | eps 0.810 | loss 0.0240 | vs random 0.540 | vs heuristic 0.150 | 35s
+step   40000 | ep   3708 | eps 0.620 | loss 0.0316 | vs random 0.470 | vs heuristic 0.210 | 72s
+step   60000 | ep   5452 | eps 0.430 | loss 0.0333 | vs random 0.620 | vs heuristic 0.170 | 108s
+step   80000 | ep   7079 | eps 0.240 | loss 0.0334 | vs random 0.650 | vs heuristic 0.280 | 146s
+step  100000 | ep   8715 | eps 0.050 | loss 0.0352 | vs random 0.540 | vs heuristic 0.240 | 184s
+step  120000 | ep  10321 | eps 0.050 | loss 0.0334 | vs random 0.630 | vs heuristic 0.240 | 222s
+step  140000 | ep  11959 | eps 0.050 | loss 0.0351 | vs random 0.660 | vs heuristic 0.220 | 260s
+step  160000 | ep  13575 | eps 0.050 | loss 0.0353 | vs random 0.610 | vs heuristic 0.290 | 298s
+step  180000 | ep  15159 | eps 0.050 | loss 0.0355 | vs random 0.660 | vs heuristic 0.260 | 336s
+step  200000 | ep  16725 | eps 0.050 | loss 0.0316 | vs random 0.690 | vs heuristic 0.250 | 375s
+done. best win rate vs heuristic: 0.290. outputs in runs/br_vs_ppo_bc_long_stochastic_s0/
+best response vs ppo_bc_long (stochastic): 0.635 ± 0.030
+
+=== training best response vs ppo_bc_long (greedy) ===
+step   20000 | ep   1915 | eps 0.810 | loss 0.0229 | vs random 0.600 | vs heuristic 0.180 | 31s
+step   40000 | ep   3765 | eps 0.620 | loss 0.0265 | vs random 0.590 | vs heuristic 0.230 | 66s
+step   60000 | ep   5524 | eps 0.430 | loss 0.0325 | vs random 0.610 | vs heuristic 0.240 | 231s
+step   80000 | ep   7235 | eps 0.240 | loss 0.0353 | vs random 0.660 | vs heuristic 0.270 | 271s
+step  100000 | ep   8841 | eps 0.050 | loss 0.0368 | vs random 0.610 | vs heuristic 0.250 | 312s
+step  120000 | ep  10469 | eps 0.050 | loss 0.0355 | vs random 0.660 | vs heuristic 0.260 | 349s
+step  140000 | ep  12039 | eps 0.050 | loss 0.0339 | vs random 0.540 | vs heuristic 0.240 | 386s
+step  160000 | ep  13642 | eps 0.050 | loss 0.0329 | vs random 0.690 | vs heuristic 0.290 | 423s
+step  180000 | ep  15222 | eps 0.050 | loss 0.0325 | vs random 0.630 | vs heuristic 0.280 | 460s
+step  200000 | ep  16845 | eps 0.050 | loss 0.0310 | vs random 0.650 | vs heuristic 0.320 | 498s
+done. best win rate vs heuristic: 0.320. outputs in runs/br_vs_ppo_bc_long_greedy_s0/
+best response vs ppo_bc_long (greedy): 0.671 ± 0.029
+
+Exploitability (higher = easier to exploit):
+  ppo_bc_long                          stochastic 0.635 ± 0.030
+  ppo_bc_long                          greedy     0.671 ± 0.029
+saved exploit_results_final.csv
+=== done: final_checks.csv, exploit_results_final.csv ===

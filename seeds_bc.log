@@ -1,0 +1,103 @@
+=== seed 1: imitation + PPO, steps 0-1M ===
+initialised from runs/bc_heuristic/model.pt
+step   51200 | ep   4078 | entropy 0.542 | v_loss 0.4824 | vs random 0.800 | vs heuristic 0.390 | 894s
+step  100352 | ep   7867 | entropy 0.525 | v_loss 0.4518 | vs random 0.820 | vs heuristic 0.480 | 1574s
+step  151552 | ep  11788 | entropy 0.505 | v_loss 0.4701 | vs random 0.795 | vs heuristic 0.510 | 3121s
+step  200704 | ep  15614 | entropy 0.485 | v_loss 0.4828 | vs random 0.750 | vs heuristic 0.455 | 3201s
+step  251904 | ep  19548 | entropy 0.449 | v_loss 0.4788 | vs random 0.825 | vs heuristic 0.455 | 4203s
+step  301056 | ep  23346 | entropy 0.451 | v_loss 0.4775 | vs random 0.775 | vs heuristic 0.480 | 5305s
+step  350208 | ep  27095 | entropy 0.436 | v_loss 0.4693 | vs random 0.825 | vs heuristic 0.515 | 5382s
+step  401408 | ep  31047 | entropy 0.385 | v_loss 0.4768 | vs random 0.820 | vs heuristic 0.560 | 7266s
+step  450560 | ep  34843 | entropy 0.371 | v_loss 0.4677 | vs random 0.780 | vs heuristic 0.575 | 8328s
+step  501760 | ep  38838 | entropy 0.377 | v_loss 0.4858 | vs random 0.855 | vs heuristic 0.475 | 9305s
+step  550912 | ep  42599 | entropy 0.379 | v_loss 0.4490 | vs random 0.825 | vs heuristic 0.610 | 9381s
+step  600064 | ep  46346 | entropy 0.365 | v_loss 0.4776 | vs random 0.815 | vs heuristic 0.550 | 9456s
+step  651264 | ep  50287 | entropy 0.361 | v_loss 0.4598 | vs random 0.820 | vs heuristic 0.525 | 9534s
+step  700416 | ep  54006 | entropy 0.371 | v_loss 0.4749 | vs random 0.845 | vs heuristic 0.575 | 9610s
+step  751616 | ep  57871 | entropy 0.375 | v_loss 0.4431 | vs random 0.770 | vs heuristic 0.605 | 10587s
+step  800768 | ep  61617 | entropy 0.344 | v_loss 0.4501 | vs random 0.770 | vs heuristic 0.585 | 10662s
+step  851968 | ep  65566 | entropy 0.367 | v_loss 0.4741 | vs random 0.835 | vs heuristic 0.515 | 10740s
+step  901120 | ep  69320 | entropy 0.344 | v_loss 0.4283 | vs random 0.835 | vs heuristic 0.560 | 10816s
+step  950272 | ep  73230 | entropy 0.365 | v_loss 0.4653 | vs random 0.820 | vs heuristic 0.570 | 10892s
+step 1001472 | ep  77350 | entropy 0.352 | v_loss 0.4615 | vs random 0.800 | vs heuristic 0.590 | 10974s
+done. best win rate vs heuristic: 0.610. outputs in runs/ppo_bc_s1/
+=== seed 1: continued PPO, steps 1M-2M ===
+initialised from runs/ppo_bc_s1/model.pt
+step   51200 | ep   4251 | entropy 0.365 | v_loss 0.4902 | vs random 0.890 | vs heuristic 0.635 | 77s
+step  100352 | ep   8265 | entropy 0.333 | v_loss 0.4443 | vs random 0.860 | vs heuristic 0.650 | 154s
+step  151552 | ep  12333 | entropy 0.318 | v_loss 0.4417 | vs random 0.830 | vs heuristic 0.645 | 232s
+step  200704 | ep  16229 | entropy 0.335 | v_loss 0.4644 | vs random 0.835 | vs heuristic 0.650 | 308s
+step  251904 | ep  20260 | entropy 0.308 | v_loss 0.4448 | vs random 0.865 | vs heuristic 0.575 | 387s
+step  301056 | ep  24207 | entropy 0.337 | v_loss 0.4809 | vs random 0.840 | vs heuristic 0.665 | 464s
+step  350208 | ep  28072 | entropy 0.315 | v_loss 0.4404 | vs random 0.875 | vs heuristic 0.635 | 539s
+step  401408 | ep  32092 | entropy 0.332 | v_loss 0.4051 | vs random 0.845 | vs heuristic 0.690 | 618s
+step  450560 | ep  36023 | entropy 0.344 | v_loss 0.4394 | vs random 0.850 | vs heuristic 0.615 | 694s
+step  501760 | ep  40156 | entropy 0.340 | v_loss 0.4607 | vs random 0.870 | vs heuristic 0.615 | 773s
+step  550912 | ep  44130 | entropy 0.325 | v_loss 0.4377 | vs random 0.840 | vs heuristic 0.685 | 849s
+step  600064 | ep  48105 | entropy 0.321 | v_loss 0.4674 | vs random 0.850 | vs heuristic 0.665 | 924s
+step  651264 | ep  52231 | entropy 0.328 | v_loss 0.4732 | vs random 0.870 | vs heuristic 0.615 | 1003s
+step  700416 | ep  56200 | entropy 0.332 | v_loss 0.4753 | vs random 0.820 | vs heuristic 0.610 | 1079s
+step  751616 | ep  60369 | entropy 0.291 | v_loss 0.4732 | vs random 0.805 | vs heuristic 0.640 | 1159s
+step  800768 | ep  64320 | entropy 0.283 | v_loss 0.4738 | vs random 0.880 | vs heuristic 0.655 | 1235s
+step  851968 | ep  68427 | entropy 0.268 | v_loss 0.4637 | vs random 0.845 | vs heuristic 0.665 | 1315s
+step  901120 | ep  72322 | entropy 0.294 | v_loss 0.4784 | vs random 0.840 | vs heuristic 0.610 | 1391s
+step  950272 | ep  76289 | entropy 0.311 | v_loss 0.4794 | vs random 0.865 | vs heuristic 0.640 | 1468s
+step 1001472 | ep  80414 | entropy 0.297 | v_loss 0.4488 | vs random 0.830 | vs heuristic 0.615 | 1547s
+done. best win rate vs heuristic: 0.690. outputs in runs/ppo_bc_long_s1/
+=== seed 2: imitation + PPO, steps 0-1M ===
+initialised from runs/bc_heuristic/model.pt
+step   51200 | ep   4059 | entropy 0.527 | v_loss 0.4924 | vs random 0.815 | vs heuristic 0.465 | 84s
+step  100352 | ep   7860 | entropy 0.523 | v_loss 0.4835 | vs random 0.815 | vs heuristic 0.395 | 164s
+step  151552 | ep  11766 | entropy 0.513 | v_loss 0.4947 | vs random 0.845 | vs heuristic 0.455 | 246s
+step  200704 | ep  15460 | entropy 0.446 | v_loss 0.4897 | vs random 0.815 | vs heuristic 0.455 | 324s
+step  251904 | ep  19319 | entropy 0.428 | v_loss 0.4815 | vs random 0.840 | vs heuristic 0.520 | 406s
+step  301056 | ep  23045 | entropy 0.420 | v_loss 0.4618 | vs random 0.850 | vs heuristic 0.570 | 483s
+step  350208 | ep  26743 | entropy 0.411 | v_loss 0.4550 | vs random 0.815 | vs heuristic 0.540 | 560s
+step  401408 | ep  30549 | entropy 0.395 | v_loss 0.4877 | vs random 0.830 | vs heuristic 0.530 | 639s
+step  450560 | ep  34178 | entropy 0.369 | v_loss 0.4010 | vs random 0.780 | vs heuristic 0.565 | 716s
+step  501760 | ep  37949 | entropy 0.369 | v_loss 0.4515 | vs random 0.840 | vs heuristic 0.560 | 796s
+step  550912 | ep  41533 | entropy 0.334 | v_loss 0.4107 | vs random 0.845 | vs heuristic 0.570 | 873s
+step  600064 | ep  45141 | entropy 0.337 | v_loss 0.4394 | vs random 0.770 | vs heuristic 0.545 | 950s
+step  651264 | ep  48784 | entropy 0.337 | v_loss 0.4666 | vs random 0.790 | vs heuristic 0.555 | 1030s
+step  700416 | ep  52312 | entropy 0.350 | v_loss 0.4439 | vs random 0.835 | vs heuristic 0.615 | 1107s
+step  751616 | ep  56010 | entropy 0.347 | v_loss 0.4270 | vs random 0.840 | vs heuristic 0.580 | 1187s
+step  800768 | ep  59521 | entropy 0.357 | v_loss 0.4053 | vs random 0.745 | vs heuristic 0.610 | 1264s
+step  851968 | ep  63133 | entropy 0.335 | v_loss 0.4321 | vs random 0.805 | vs heuristic 0.610 | 1344s
+step  901120 | ep  66666 | entropy 0.333 | v_loss 0.4305 | vs random 0.800 | vs heuristic 0.620 | 1422s
+step  950272 | ep  70233 | entropy 0.330 | v_loss 0.4549 | vs random 0.850 | vs heuristic 0.570 | 1499s
+step 1001472 | ep  73911 | entropy 0.334 | v_loss 0.4253 | vs random 0.795 | vs heuristic 0.585 | 1580s
+done. best win rate vs heuristic: 0.620. outputs in runs/ppo_bc_s2/
+=== seed 2: continued PPO, steps 1M-2M ===
+initialised from runs/ppo_bc_s2/model.pt
+step   51200 | ep   3862 | entropy 0.319 | v_loss 0.4496 | vs random 0.825 | vs heuristic 0.635 | 78s
+step  100352 | ep   7419 | entropy 0.318 | v_loss 0.4287 | vs random 0.860 | vs heuristic 0.610 | 1074s
+step  151552 | ep  11060 | entropy 0.322 | v_loss 0.4267 | vs random 0.870 | vs heuristic 0.670 | 1153s
+step  200704 | ep  14540 | entropy 0.330 | v_loss 0.4181 | vs random 0.845 | vs heuristic 0.595 | 1230s
+step  251904 | ep  18240 | entropy 0.300 | v_loss 0.4392 | vs random 0.865 | vs heuristic 0.605 | 1309s
+step  301056 | ep  21693 | entropy 0.327 | v_loss 0.4378 | vs random 0.795 | vs heuristic 0.655 | 2391s
+step  350208 | ep  25080 | entropy 0.324 | v_loss 0.3887 | vs random 0.840 | vs heuristic 0.620 | 2467s
+step  401408 | ep  28543 | entropy 0.313 | v_loss 0.4037 | vs random 0.865 | vs heuristic 0.670 | 2547s
+step  450560 | ep  31845 | entropy 0.308 | v_loss 0.4021 | vs random 0.850 | vs heuristic 0.585 | 2729s
+step  501760 | ep  35278 | entropy 0.316 | v_loss 0.4052 | vs random 0.840 | vs heuristic 0.665 | 3012s
+step  550912 | ep  38590 | entropy 0.318 | v_loss 0.3944 | vs random 0.820 | vs heuristic 0.565 | 3323s
+step  600064 | ep  41916 | entropy 0.313 | v_loss 0.3657 | vs random 0.820 | vs heuristic 0.660 | 3651s
+step  651264 | ep  45405 | entropy 0.289 | v_loss 0.4246 | vs random 0.850 | vs heuristic 0.645 | 3729s
+step  700416 | ep  48704 | entropy 0.307 | v_loss 0.3756 | vs random 0.850 | vs heuristic 0.665 | 4194s
+step  751616 | ep  52207 | entropy 0.308 | v_loss 0.3967 | vs random 0.850 | vs heuristic 0.645 | 4525s
+step  800768 | ep  55568 | entropy 0.295 | v_loss 0.3964 | vs random 0.825 | vs heuristic 0.665 | 4855s
+step  851968 | ep  59097 | entropy 0.313 | v_loss 0.4139 | vs random 0.850 | vs heuristic 0.700 | 5841s
+step  901120 | ep  62438 | entropy 0.307 | v_loss 0.3944 | vs random 0.890 | vs heuristic 0.660 | 6899s
+step  950272 | ep  65787 | entropy 0.307 | v_loss 0.3835 | vs random 0.830 | vs heuristic 0.695 | 7230s
+step 1001472 | ep  69277 | entropy 0.310 | v_loss 0.3850 | vs random 0.835 | vs heuristic 0.645 | 8218s
+done. best win rate vs heuristic: 0.700. outputs in runs/ppo_bc_long_s2/
+=== fair comparison of all 3 seeds on the same 2,000 games ===
+
+agent                         vs random     vs heuristic   (2000 games each, same seeds)
+Heuristic              0.880 ± 0.014                  -
+ppo_bc                 0.849 ± 0.016      0.667 ± 0.021
+ppo_bc_s1              0.818 ± 0.017      0.610 ± 0.021
+ppo_bc_s2              0.846 ± 0.016      0.670 ± 0.021
+ppo_bc_long            0.854 ± 0.015      0.729 ± 0.019
+ppo_bc_long_s1         0.854 ± 0.015      0.677 ± 0.020
+ppo_bc_long_s2         0.864 ± 0.015      0.743 ± 0.019
+=== done: seeds_bc_compare.txt ===

@@ -1,0 +1,5 @@
+agent,mode,win_vs_random,win_vs_heuristic,exploited_by_new_br,ci95
+ppo_long (before),stochastic,0.684,0.472,,
+ppo_long (before),greedy,0.677,0.47,,
+ppo_robust_2 (after),stochastic,0.735,0.42,0.665,0.0293
+ppo_robust_2 (after),greedy,0.765,0.476,0.623,0.03

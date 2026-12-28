@@ -1,0 +1,5 @@
+
+agent                         vs random     vs heuristic   (2000 games each, same seeds)
+Heuristic              0.880 ± 0.014                  -
+ppo_bc                 0.849 ± 0.016      0.667 ± 0.021
+ppo_bc_long            0.854 ± 0.015      0.729 ± 0.019

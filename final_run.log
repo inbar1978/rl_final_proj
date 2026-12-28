@@ -1,0 +1,98 @@
+=== 1/4  continue the best agent (imitation + RL) for 1M more PPO steps ===
+initialised from runs/ppo_bc/model.pt
+step   51200 | ep   3974 | entropy 0.325 | v_loss 0.4675 | vs random 0.880 | vs heuristic 0.625 | 79s
+step  100352 | ep   7677 | entropy 0.332 | v_loss 0.4422 | vs random 0.850 | vs heuristic 0.715 | 164s
+step  151552 | ep  11480 | entropy 0.334 | v_loss 0.3817 | vs random 0.845 | vs heuristic 0.675 | 250s
+step  200704 | ep  15177 | entropy 0.311 | v_loss 0.4471 | vs random 0.810 | vs heuristic 0.695 | 330s
+step  251904 | ep  18976 | entropy 0.328 | v_loss 0.4269 | vs random 0.835 | vs heuristic 0.715 | 408s
+step  301056 | ep  22546 | entropy 0.301 | v_loss 0.4389 | vs random 0.785 | vs heuristic 0.645 | 485s
+step  350208 | ep  26085 | entropy 0.297 | v_loss 0.4328 | vs random 0.860 | vs heuristic 0.655 | 561s
+step  401408 | ep  29870 | entropy 0.309 | v_loss 0.4451 | vs random 0.820 | vs heuristic 0.690 | 639s
+step  450560 | ep  33524 | entropy 0.323 | v_loss 0.4660 | vs random 0.825 | vs heuristic 0.690 | 714s
+step  501760 | ep  37241 | entropy 0.293 | v_loss 0.4547 | vs random 0.805 | vs heuristic 0.755 | 792s
+step  550912 | ep  40729 | entropy 0.308 | v_loss 0.3927 | vs random 0.840 | vs heuristic 0.730 | 868s
+step  600064 | ep  44263 | entropy 0.292 | v_loss 0.3937 | vs random 0.850 | vs heuristic 0.620 | 945s
+step  651264 | ep  47905 | entropy 0.296 | v_loss 0.3998 | vs random 0.875 | vs heuristic 0.615 | 1023s
+step  700416 | ep  51410 | entropy 0.292 | v_loss 0.4218 | vs random 0.855 | vs heuristic 0.720 | 1099s
+step  751616 | ep  55040 | entropy 0.302 | v_loss 0.4250 | vs random 0.830 | vs heuristic 0.685 | 1177s
+step  800768 | ep  58596 | entropy 0.303 | v_loss 0.4034 | vs random 0.830 | vs heuristic 0.730 | 1254s
+step  851968 | ep  62277 | entropy 0.294 | v_loss 0.4572 | vs random 0.880 | vs heuristic 0.775 | 1332s
+step  901120 | ep  65801 | entropy 0.304 | v_loss 0.3891 | vs random 0.835 | vs heuristic 0.705 | 1409s
+step  950272 | ep  69252 | entropy 0.293 | v_loss 0.3942 | vs random 0.845 | vs heuristic 0.715 | 1490s
+step 1001472 | ep  72879 | entropy 0.312 | v_loss 0.4274 | vs random 0.855 | vs heuristic 0.740 | 1569s
+done. best win rate vs heuristic: 0.775. outputs in runs/ppo_bc_long/
+=== 2/4  fair comparison on the same 2000 games ===
+
+agent                         vs random     vs heuristic   (2000 games each, same seeds)
+Heuristic              0.880 ± 0.014                  -
+ppo_bc                 0.849 ± 0.016      0.667 ± 0.021
+ppo_bc_long            0.854 ± 0.015      0.729 ± 0.019
+=== 3/4  round-robin tournament with all main agents (400 games per pair) ===
+7 agents, 21 pairs x 400 games
+                            Random vs Heuristic                        0.128
+                            Random vs dqn_embed_mixed_potential_s0     0.228
+                            Random vs ppo_long                         0.307
+                            Random vs ppo_robust_2                     0.268
+                            Random vs ppo_bc                           0.190
+                            Random vs ppo_bc_long                      0.142
+                         Heuristic vs dqn_embed_mixed_potential_s0     0.627
+                         Heuristic vs ppo_long                         0.507
+                         Heuristic vs ppo_robust_2                     0.605
+                         Heuristic vs ppo_bc                           0.383
+                         Heuristic vs ppo_bc_long                      0.307
+      dqn_embed_mixed_potential_s0 vs ppo_long                         0.405
+      dqn_embed_mixed_potential_s0 vs ppo_robust_2                     0.477
+      dqn_embed_mixed_potential_s0 vs ppo_bc                           0.310
+      dqn_embed_mixed_potential_s0 vs ppo_bc_long                      0.245
+                          ppo_long vs ppo_robust_2                     0.642
+                          ppo_long vs ppo_bc                           0.403
+                          ppo_long vs ppo_bc_long                      0.400
+                      ppo_robust_2 vs ppo_bc                           0.290
+                      ppo_robust_2 vs ppo_bc_long                      0.260
+                            ppo_bc vs ppo_bc_long                      0.395
+
+Elo ranking (Random = 1000):
+   1. ppo_bc_long                           1345   (avg win rate 0.708)
+   2. ppo_bc                                1295   (avg win rate 0.637)
+   3. Heuristic                             1238   (avg win rate 0.550)
+   4. ppo_long                              1229   (avg win rate 0.537)
+   5. dqn_embed_mixed_potential_s0          1160   (avg win rate 0.430)
+   6. ppo_robust_2                          1157   (avg win rate 0.426)
+   7. Random                                1000   (avg win rate 0.210)
+
+saved tournament_elo.csv, tournament_results.csv, tournament_heatmap.png
+=== 4/4  exploitability of the imitation + RL agent ===
+
+=== training best response vs ppo_bc (stochastic) ===
+step   20000 | ep   1866 | eps 0.810 | loss 0.0222 | vs random 0.600 | vs heuristic 0.220 | 35s
+step   40000 | ep   3633 | eps 0.620 | loss 0.0309 | vs random 0.610 | vs heuristic 0.230 | 79s
+step   60000 | ep   5347 | eps 0.430 | loss 0.0324 | vs random 0.600 | vs heuristic 0.230 | 123s
+step   80000 | ep   6980 | eps 0.240 | loss 0.0318 | vs random 0.580 | vs heuristic 0.340 | 169s
+step  100000 | ep   8569 | eps 0.050 | loss 0.0336 | vs random 0.680 | vs heuristic 0.270 | 215s
+step  120000 | ep  10162 | eps 0.050 | loss 0.0331 | vs random 0.640 | vs heuristic 0.250 | 262s
+step  140000 | ep  11752 | eps 0.050 | loss 0.0363 | vs random 0.710 | vs heuristic 0.300 | 310s
+step  160000 | ep  13316 | eps 0.050 | loss 0.0361 | vs random 0.680 | vs heuristic 0.250 | 358s
+step  180000 | ep  14887 | eps 0.050 | loss 0.0333 | vs random 0.710 | vs heuristic 0.300 | 405s
+step  200000 | ep  16442 | eps 0.050 | loss 0.0348 | vs random 0.630 | vs heuristic 0.400 | 456s
+done. best win rate vs heuristic: 0.400. outputs in runs/br_vs_ppo_bc_stochastic_s0/
+best response vs ppo_bc (stochastic): 0.570 ± 0.031
+
+=== training best response vs ppo_bc (greedy) ===
+step   20000 | ep   1869 | eps 0.810 | loss 0.0220 | vs random 0.680 | vs heuristic 0.230 | 36s
+step   40000 | ep   3665 | eps 0.620 | loss 0.0320 | vs random 0.520 | vs heuristic 0.130 | 77s
+step   60000 | ep   5361 | eps 0.430 | loss 0.0313 | vs random 0.640 | vs heuristic 0.190 | 118s
+step   80000 | ep   6987 | eps 0.240 | loss 0.0320 | vs random 0.690 | vs heuristic 0.270 | 160s
+step  100000 | ep   8553 | eps 0.050 | loss 0.0345 | vs random 0.680 | vs heuristic 0.240 | 203s
+step  120000 | ep  10112 | eps 0.050 | loss 0.0354 | vs random 0.570 | vs heuristic 0.210 | 249s
+step  140000 | ep  11672 | eps 0.050 | loss 0.0336 | vs random 0.670 | vs heuristic 0.260 | 292s
+step  160000 | ep  13222 | eps 0.050 | loss 0.0358 | vs random 0.690 | vs heuristic 0.290 | 336s
+step  180000 | ep  14776 | eps 0.050 | loss 0.0337 | vs random 0.630 | vs heuristic 0.340 | 379s
+step  200000 | ep  16335 | eps 0.050 | loss 0.0320 | vs random 0.650 | vs heuristic 0.340 | 426s
+done. best win rate vs heuristic: 0.340. outputs in runs/br_vs_ppo_bc_greedy_s0/
+best response vs ppo_bc (greedy): 0.529 ± 0.031
+
+Exploitability (higher = easier to exploit):
+  ppo_bc                               stochastic 0.570 ± 0.031
+  ppo_bc                               greedy     0.529 ± 0.031
+saved exploit_results.csv
+=== done: final_compare.txt, tournament_elo.csv, tournament_heatmap.png, exploit_results.csv ===

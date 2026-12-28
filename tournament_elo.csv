@@ -1,0 +1,8 @@
+rank,agent,elo,avg_win_rate
+1,ppo_bc_long,1344.7,0.7083
+2,ppo_bc,1294.6,0.6367
+3,Heuristic,1237.7,0.5504
+4,ppo_long,1229.3,0.5375
+5,dqn_embed_mixed_potential_s0,1159.9,0.4304
+6,ppo_robust_2,1157.2,0.4263
+7,Random,1000.0,0.2104

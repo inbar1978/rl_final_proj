@@ -1,0 +1,14 @@
+check,what,subset,value,ci95,n
+seat,Random vs Random,all,0.5031,0.0098,10000
+seat,Random vs Random,A starts,0.505,0.0139,5000
+seat,Random vs Random,B starts,0.5012,0.0139,5000
+seat,Heuristic vs Random,all,0.8805,0.0142,2000
+seat,Heuristic vs Random,A starts,0.871,0.0208,1000
+seat,Heuristic vs Random,B starts,0.89,0.0194,1000
+seat,Final agent vs Random,all,0.8535,0.0155,2000
+seat,Final agent vs Random,A starts,0.859,0.0216,1000
+seat,Final agent vs Random,B starts,0.848,0.0223,1000
+seat,Final agent vs Heuristic,all,0.7285,0.0195,2000
+seat,Final agent vs Heuristic,A starts,0.717,0.0279,1000
+seat,Final agent vs Heuristic,B starts,0.74,0.0272,1000
+bc_heldout,imitation vs heuristic moves,500 new games,0.7881,0.0078,10680

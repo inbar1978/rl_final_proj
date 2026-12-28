@@ -1,0 +1,5 @@
+stage,mode,win_vs_heuristic,ci95,win_vs_random
+after imitation,greedy,0.355,0.021,0.7925
+after imitation,stochastic,0.3395,0.0208,0.7475
+after imitation + RL,greedy,0.6815,0.0204,0.8355
+after imitation + RL,stochastic,0.6425,0.021,0.8405

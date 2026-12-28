@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+runs/*
+!runs/ppo_bc_long/
+!runs/ppo_bc_s1/
+!runs/ppo_bc_s2/
+!runs/ppo_bc_long_s1/
+!runs/ppo_bc_long_s2/
+!runs/ppo_bc/
+!runs/bc_heuristic/
+!runs/ppo_long/
+!runs/ppo_robust_2/
+!runs/dqn_embed_mixed_potential_s0/
+checkpoints/
+.DS_Store

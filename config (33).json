@@ -1,0 +1,31 @@
+{
+  "algo": "ppo",
+  "opponent": "league",
+  "reward": "potential",
+  "arch": "embed",
+  "steps": 300000,
+  "rollout": 2048,
+  "lr": 0.0003,
+  "gamma": 0.99,
+  "lam": 0.95,
+  "clip": 0.2,
+  "epochs": 4,
+  "minibatch": 256,
+  "ent_coef": 0.03,
+  "hidden": 256,
+  "league_size": 10,
+  "snapshot_every": 5,
+  "p_random": 0.1,
+  "p_heuristic": 0.3,
+  "eval_every": 50000,
+  "eval_games": 200,
+  "seed": 2,
+  "run_name": "ppo_robust_2",
+  "init_run": "runs/ppo_robust_1",
+  "fixed_opponent": [
+    "runs/br_vs_ppo_long_stochastic_s0",
+    "runs/br_vs_ppo_long_greedy_s0",
+    "runs/br_iter2_vs_ppo_robust_1"
+  ],
+  "p_fixed": 0.4
+}
