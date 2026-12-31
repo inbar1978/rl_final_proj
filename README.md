@@ -14,15 +14,22 @@ evaluation, tournament, demo and exploitability test run without any training:
 `bc_heuristic` (imitation only), `ppo_bc` (imitation + PPO 1M), `ppo_bc_long` (final, 2M),
 `ppo_long` (PPO from scratch), `ppo_robust_2` (PPO with exploiters), `dqn_embed_mixed_potential_s0`,
 and seeds 1–2 of the imitation + RL stage (`ppo_bc_s1`, `ppo_bc_s2`, `ppo_bc_long_s1`, `ppo_bc_long_s2`).
-Every other run is recreated by the commands below. Evaluations load `best.pt` (the checkpoint
+Every other run is recreated by the commands below. `ppo_long` and `dqn_embed_mixed_potential_s0` have no
+`config.json`; `eval/agents_io.py` infers their algorithm and architecture from the folder name. Evaluations load `best.pt` (the checkpoint
 with the best win rate on the 200-game training evaluations, seeds 20,000+); all reported final
 comparisons (`eval/compare.py`, imitation evaluation, sweep) are then measured on seeds 50,000+. The
 tournament and exploitability tests use lower seeds; none of them is used to select a model.
 
 ## Reproducing the report, in order
 1. `python -m pytest -q` — engine checks.
-2. `bash scripts/run_seeds.sh` — DQN ablation and PPO league, 3 seeds (section 4.2, 4.5).
-3. `python -m training.robust_ppo ...` and `python -m eval.exploit ...` — robustness (4.7–4.8).
+2. `SEEDS="0 1 2" bash scripts/run_seeds.sh` — DQN ablation and PPO league, 3 seeds (section 4.2, 4.5).
+   Without `SEEDS` the script runs only seeds 1 and 2.
+   `python -m training.train_ppo --steps 1000000 --run-name ppo_long` — PPO from scratch, 1M steps, seed 0
+   (4.3). This overwrites the included `runs/ppo_long`.
+3. Robustness, in this order:
+   `python -m eval.exploit --target runs/ppo_long --steps 200000 --out exploit_results_ppo_long.csv` (4.7), then
+   `python -m training.robust_ppo --iters 2 --ppo-steps 300000 --br-steps 200000` (4.8), which reuses the
+   exploiters trained by the first command.
 4. `python -m training.beat_heuristic --games 20000 --ppo-steps 1000000` — imitation + RL (4.9).
 5. `bash scripts/final_run.sh` — 2M-step agent, comparison, tournament, exploitability of `ppo_bc` (4.9–4.10).
 6. `python -m training.sweep` — hyperparameter sweep (4.11).
@@ -45,6 +52,7 @@ python -m eval.plot runs/dqn_random_sparse_s0 runs/dqn_heuristic_sparse_s0
 # PPO actor-critic with self-play league (defaults: --opponent league --reward potential --arch embed)
 python -m training.train_ppo --steps 6000 --eval-every 3000 --eval-games 20   # smoke test
 python -m training.train_ppo --steps 300000
+python -m training.train_ppo --steps 1000000 --run-name ppo_long    # PPO from scratch, 1M steps (~40 min)
 
 # Experiments for the report
 bash scripts/run_seeds.sh                    # ablation + PPO, seeds 1 and 2 (~2 h)
